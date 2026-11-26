@@ -1,19 +1,23 @@
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-}
+:root {
+  /* Backgrounds */
+  --color-background: #171817;
+  --color-surface: #242722;
+  --color-surface-hover: #2c302a;
 
-body {
-  font-family: haboro-soft, system-ui, sans-serif;
-  font-weight: 400;
-}
+  /* Text */
+  --color-text-primary: #e8e6df;
+  --color-text-secondary: #a6a49b;
 
-button,
-input,
-textarea,
-select {
-  font-family: inherit;
+  /* Accent */
+  --color-accent: #b5b9a7;
+  --color-accent-hover: #c5c9b7;
+
+  /* Borders and feedback */
+  --color-border: #363a33;
+  --color-danger: #c87970;
+  --color-success: #9eaf94;
+}
+body {
+  background-color: var(--color-background);
+  font-family: "Campton", sans-serif;
 }

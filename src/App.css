@@ -1,18 +1,6 @@
-.veddrop-bg {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  background: radial-gradient(
-    circle at 20% 20%,
-    #1a2a3a 0%,
-    #0d131a 50%,
-    #080a0c 100%
-  );
-  display: flex;
-  flex-direction: column;
-}
-@media (max-width: 768px) {
-  .veddrop-bg {
-    width: 100%;
-  }
+h1 {
+  color: #e8e6df;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
 }
