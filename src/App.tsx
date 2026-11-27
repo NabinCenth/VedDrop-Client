@@ -1,11 +1,11 @@
 import './App.css'
-
+import NavBar from './Page/Home/NavBar/NavBar'
 function App() {
  
 
   return (
     <>
-    <h1> VedDrop</h1>
+      <NavBar />
     </>
   )
 }
