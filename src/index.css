@@ -7,55 +7,68 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+ 
   /* Backgrounds */
-  --color-background: #171817;
-  --color-surface: #242722;
-  --color-surface-hover: #2c302a;
+  --background: #171817;
+  --card: #242722;
+  --popover: #292C27;
 
   /* Text */
-  --color-text-primary: #e8e6df;
-  --color-text-secondary: #a6a49b;
+  --foreground: #E8E6DF;
+  --muted-foreground: #A6A49B;
 
-  /* Accent */
-  --color-accent: #b5b9a7;
-  --color-accent-hover: #c5c9b7;
+  /* Primary: Ivory buttons */
+  --primary: #E8E6DF;
+  --primary-foreground: #171817;
 
-  /* Borders and feedback */
-  --color-border: #363a33;
-  --color-danger: #c87970;
-  --color-success: #9eaf94;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* Secondary */
+  --secondary: #292C27;
+  --secondary-foreground: #E8E6DF;
+
+  /* Accent: Hover surfaces */
+  --accent: #2C302A;
+  --accent-foreground: #E8E6DF;
+
+  /* Muted */
+  --muted: #242722;
+
+  /* Semantic colors */
+  --destructive: #C87970;
+  --success: #9EAF94;
+  --warning: #D0AD78;
+  --info: #91A9B5;
+
+  /* Borders */
+  --border: #363A33;
+  --input: #363A33;
+  --ring: #B5B9A7;
+
+  /* Charts */
+  --chart-1: #B5B9A7;
+  --chart-2: #9EAF94;
+  --chart-3: #91A9B5;
+  --chart-4: #D0AD78;
+  --chart-5: #C87970;
+
+  /* Sidebar */
+  --sidebar: #242722;
+  --sidebar-foreground: #E8E6DF;
+  --sidebar-primary: #E8E6DF;
+  --sidebar-primary-foreground: #171817;
+  --sidebar-accent: #2C302A;
+  --sidebar-accent-foreground: #E8E6DF;
+  --sidebar-border: #363A33;
+  --sidebar-ring: #B5B9A7;
+
+  /* Custom VedDrop tokens */
+  --surface-hover: #2C302A;
+  --border-hover: #505449;
+  --text-tertiary: #777970;
+  --secondary-sage: #B5B9A7;
+  --accent-hover: #F2F0E9;
+
+  /* Radius */
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 }
 body {
   background-color: var(--color-background);
@@ -150,11 +163,61 @@ body {
 @layer base {
   * {
     @apply border-border outline-ring/50;
+
   }
+  html {
+    font-family: "Campton", sans-serif;
+    font-size: 16px;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+  
   body {
     @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
   }
-}
