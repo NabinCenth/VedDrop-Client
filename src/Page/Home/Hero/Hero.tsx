@@ -1,7 +1,13 @@
 import './Hero.css'
-import {useRef} from 'react'
+import {useRef,useContext} from 'react'
+import { UploadContext } from '@/context/UploadContext';
 import { Button } from '@/components/ui/button';
+import { heroContent } from './Slogan';
 export function Hero() {
+  const Uploadcontext=useContext(UploadContext);
+  Uploadcontext?.uploadState
+  const {eyebrow,title,description,slogan}=heroContent[Uploadcontext?.uploadState || 'idle'];
+  
   const fileInputRef = useRef<HTMLInputElement>(null);
   //  function handleFile(file: File) {
     
@@ -28,15 +34,15 @@ function handleDragLeave(e: React.DragEvent) {
     <main>
       <section className="hero">
         <div className="hero__content">
-          <p className="hero__eyebrow">Private file sharing</p>
+          <p className="hero__eyebrow">{eyebrow}</p>
 
-          <h1>Share files. Simply.</h1>
+          <h1>{title}</h1>
 
           <p className="hero__description">
-            Send files privately with a simple PIN.
+            {description}
           </p>
 
-          <p className="hero__slogan">Less friction. More sharing.</p>
+          <p className="hero__slogan">{slogan}</p>
         </div>
 
         <div className="hero__upload-card" >

@@ -2,16 +2,16 @@ import { createContext, useState, type Dispatch, type ReactNode, type SetStateAc
 
 type UploadState = "loadState" | "uploading" | "uploaded" | "initial"
 
-type UploadContextType = {
+type UploadContextValue = {
     uploadState: UploadState
     setUploadState: Dispatch<SetStateAction<UploadState>>
 }
 
-export const UploadContext = createContext<UploadContextType | null>(null);
+export const UploadContext = createContext<UploadContextValue | null>(null);
 export const UploadProvider = ({children}: {children?: ReactNode}) => {
-    const [uploadState, setUploadState] = useState<UploadState>("initial");
+    const [uploadState,setUploadState] = useState<UploadState>("initial");
     return(
-        <UploadContext.Provider value={{uploadState, setUploadState}}>
+        <UploadContext.Provider value={{uploadState,setUploadState}}>
 {
     children
 }
