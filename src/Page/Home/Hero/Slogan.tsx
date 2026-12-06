@@ -30,3 +30,4 @@ export const heroContent = {
     slogan: "Let's give it another try.",
   },
 };
+

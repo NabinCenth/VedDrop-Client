@@ -1,18 +1,24 @@
 import './Hero.css'
-import {useRef,useContext} from 'react'
+import {useRef,useState,useContext} from 'react'
 import { UploadContext } from '@/context/UploadContext';
 import { Button } from '@/components/ui/button';
 import { heroContent } from './Slogan';
+import SelectedFile from './SelectedFile/SelectedFile';
+
 export function Hero() {
+  const [selectedFile, setSelectedFile]=useState<File | null>(null);
   const Uploadcontext=useContext(UploadContext);
-  Uploadcontext?.uploadState
+
   const {eyebrow,title,description,slogan}=heroContent[Uploadcontext?.uploadState || 'idle'];
   
   const fileInputRef = useRef<HTMLInputElement>(null);
-  //  function handleFile(file: File) {
-    
 
-  // }
+   function handleFile(file: File) {
+    console.log("From the function",file);
+    setSelectedFile(file);
+    Uploadcontext?.setUploadState("selected");
+
+  }
   //event listners
 function handleDragOver(e: React.DragEvent){
   e.preventDefault();
@@ -22,6 +28,7 @@ function handleDragOver(e: React.DragEvent){
 function handleDrop(e: React.DragEvent) {
   e.preventDefault();
   const files = e.dataTransfer.files;
+  handleFile(files[0]);
   console.log(files);
   e.currentTarget.classList.remove('drag-over');
   
@@ -29,6 +36,12 @@ function handleDrop(e: React.DragEvent) {
 function handleDragLeave(e: React.DragEvent) {
   e.preventDefault();
   e.currentTarget.classList.remove('drag-over');
+}
+function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
+  const files = e.target.files;
+  if (files){
+    handleFile(files[0]);
+  }
 }
   return (
     <main>
@@ -46,13 +59,14 @@ function handleDragLeave(e: React.DragEvent) {
         </div>
 
         <div className="hero__upload-card" >
-          <input type="file" ref={fileInputRef} hidden></input>
-          <div className="upload-dropzone" onDragOver={handleDragOver} onDrop={handleDrop} onDragLeave={handleDragLeave}>
-            <p>Drop your file here</p>
-            <span>or</span>
-            <Button onClick={() => fileInputRef.current?.click()}>Choose file</Button>
-            <small>Maximum file size: 50 MB</small>
-          </div>
+          <input type="file" ref={fileInputRef} onChange={handleSelectFile}hidden></input>
+        {selectedFile?<SelectedFile handleSelectedFile={selectedFile} />:
+        <div className="upload-dropzone" onDragOver={handleDragOver} onDrop={handleDrop} onDragLeave={handleDragLeave}>
+          <p>Drop your file here</p>
+          <span>or</span>
+          <Button onClick={() => { fileInputRef.current?.click() } } >Choose file</Button>
+          <small>Maximum file size: 50 MB</small>
+        </div>}
         </div>
       </section>
     </main>
