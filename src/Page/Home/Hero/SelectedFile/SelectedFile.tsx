@@ -7,27 +7,34 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment"
-
+import { FileImageIcon,XIcon } from "lucide-react";
+import {calculateSize} from "@/utils/SizeCal"
 interface File {
     handleSelectedFile: globalThis.File | null;
+    handleCancel: () => void;
 }
-function SelectedFile({handleSelectedFile}:File) {
+function SelectedFile({handleSelectedFile,handleCancel}:File) {
      const File= handleSelectedFile;
+     const size=calculateSize(File?.size ?? 0);
   console.log("From the component",File)
   return (
    
    <>
     <Attachment state="idle" className="w-full">
         <AttachmentMedia>
-
+          <FileImageIcon />
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>{File?.name}</AttachmentTitle>
-          <AttachmentDescription>Ready to upload</AttachmentDescription>
+          <AttachmentDescription> 
+             <span className="text-[#777970]">{size}</span>
+  <span className="mx-1 text-[#777970]">·</span>
+  <span className="text-[#9EAF94]">Ready to upload</span>
+             </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove selected-file.pdf">
-           
+          <AttachmentAction aria-label="Remove selected-file.pdf" onClick={handleCancel}>
+            <XIcon />
           </AttachmentAction>
         </AttachmentActions>
       </Attachment>

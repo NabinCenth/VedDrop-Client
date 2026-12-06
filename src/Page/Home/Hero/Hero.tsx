@@ -8,7 +8,10 @@ import SelectedFile from './SelectedFile/SelectedFile';
 export function Hero() {
   const [selectedFile, setSelectedFile]=useState<File | null>(null);
   const Uploadcontext=useContext(UploadContext);
-
+const handleCancel=()=>{
+  setSelectedFile(null);
+  Uploadcontext?.setUploadState("idle");
+}
   const {eyebrow,title,description,slogan}=heroContent[Uploadcontext?.uploadState || 'idle'];
   
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -60,7 +63,7 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
 
         <div className="hero__upload-card" >
           <input type="file" ref={fileInputRef} onChange={handleSelectFile}hidden></input>
-        {selectedFile?<SelectedFile handleSelectedFile={selectedFile} />:
+        {selectedFile?<SelectedFile handleSelectedFile={selectedFile} handleCancel={handleCancel} />:
         <div className="upload-dropzone" onDragOver={handleDragOver} onDrop={handleDrop} onDragLeave={handleDragLeave}>
           <p>Drop your file here</p>
           <span>or</span>
