@@ -8,15 +8,19 @@ import {
   AttachmentTitle,
 } from "@/components/ui/attachment"
 import { FileImageIcon,XIcon } from "lucide-react";
+import FileNamCal from "@/utils/NameCal";
 import {calculateSize} from "@/utils/SizeCal"
 interface File {
     handleSelectedFile: globalThis.File | null;
     handleCancel: () => void;
 }
 function SelectedFile({handleSelectedFile,handleCancel}:File) {
+ 
      const File= handleSelectedFile;
+      const iconName= FileNamCal(File?.name??'').iconName;
      const size=calculateSize(File?.size ?? 0);
   console.log("From the component",File)
+  console.log("From the component",iconName)
   return (
    
    <>
