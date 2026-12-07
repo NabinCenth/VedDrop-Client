@@ -7,7 +7,15 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment"
-import { FileImageIcon,XIcon } from "lucide-react";
+import {  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  FileVideo,
+  XIcon } from "lucide-react";
 import FileNamCal from "@/utils/NameCal";
 import {calculateSize} from "@/utils/SizeCal"
 interface File {
@@ -16,20 +24,31 @@ interface File {
 }
 function SelectedFile({handleSelectedFile,handleCancel}:File) {
  
-     const File= handleSelectedFile;
-      const iconName= FileNamCal(File?.name??'').iconName;
-     const size=calculateSize(File?.size ?? 0);
-  console.log("From the component",File)
-  console.log("From the component",iconName)
+     const SelectedFile= handleSelectedFile;
+     const iconMap = {
+  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  FileVideo,
+};
+     const iconName = FileNamCal(SelectedFile?.name ?? "").iconName;
+     const Icon= iconMap[iconName as keyof typeof iconMap] || iconMap["File" as keyof typeof iconMap];
+     const size=calculateSize(SelectedFile?.size ?? 0);
+  console.log("From the component",SelectedFile)
+  console.log("From the component",Icon)
   return (
    
    <>
     <Attachment state="idle" className="w-full">
         <AttachmentMedia>
-          <FileImageIcon />
+       <Icon/>
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>{File?.name}</AttachmentTitle>
+          <AttachmentTitle>{SelectedFile?.name}</AttachmentTitle>
           <AttachmentDescription> 
              <span className="text-[#777970]">{size}</span>
   <span className="mx-1 text-[#777970]">·</span>

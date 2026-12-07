@@ -3,6 +3,8 @@ import {useRef,useState,useContext} from 'react'
 import { UploadContext } from '@/context/UploadContext';
 import { Button } from '@/components/ui/button';
 import { heroContent } from './Slogan';
+import{ArrowUpFromLine} from "lucide-react"
+import { Spinner } from "@/components/ui/spinner"
 import SelectedFile from './SelectedFile/SelectedFile';
 
 export function Hero() {
@@ -46,6 +48,9 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
     handleFile(files[0]);
   }
 }
+function handleUpload() {
+  Uploadcontext?.setUploadState("uploading");
+}
   return (
     <main>
       <section className="hero">
@@ -63,7 +68,20 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
 
         <div className="hero__upload-card" >
           <input type="file" ref={fileInputRef} onChange={handleSelectFile}hidden></input>
-        {selectedFile?<SelectedFile handleSelectedFile={selectedFile} handleCancel={handleCancel} />:
+        {selectedFile?<> 
+     <div className="mt-4">
+  <SelectedFile
+    handleSelectedFile={selectedFile}
+    handleCancel={handleCancel}
+  />
+</div>
+        <div className="mt-5 flex justify-center">
+          <Button className="upload-submit-button h-11 w-fit rounded-xl px-6" onClick={handleUpload}>
+           { Uploadcontext?.uploadState === "uploading" ? <><Spinner className="size-4 animate-spin" /> Uploading... </> : <> <ArrowUpFromLine className="size-4" /> Upload file </> }
+            
+          </Button>
+        </div>
+        </>:
         <div className="upload-dropzone" onDragOver={handleDragOver} onDrop={handleDrop} onDragLeave={handleDragLeave}>
           <p>Drop your file here</p>
           <span>or</span>
