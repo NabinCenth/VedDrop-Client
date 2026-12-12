@@ -1,3 +1,4 @@
+import{useContext} from "react"
 import {
   Attachment,
   AttachmentAction,
@@ -18,6 +19,7 @@ import {  File,
   XIcon } from "lucide-react";
 import FileNamCal from "@/utils/NameCal";
 import {calculateSize} from "@/utils/SizeCal"
+import {UploadContext} from "@/context/UploadContext"
 interface File {
     handleSelectedFile: globalThis.File | null;
     handleCancel: () => void;
@@ -25,6 +27,8 @@ interface File {
 function SelectedFile({handleSelectedFile,handleCancel}:File) {
  
      const SelectedFile= handleSelectedFile;
+     const UploadContextValue = useContext(UploadContext);
+     const uploadState = UploadContextValue?.uploadState;
      const iconMap = {
   File,
   FileArchive,
@@ -56,9 +60,10 @@ function SelectedFile({handleSelectedFile,handleCancel}:File) {
              </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove selected-file.pdf" onClick={handleCancel}>
-            <XIcon />
-          </AttachmentAction>
+            {(uploadState!== "uploading")! ?
+            <AttachmentAction aria-label="Remove selected-file.pdf" onClick={handleCancel}>
+                <XIcon /> 
+            </AttachmentAction>: null}
         </AttachmentActions>
       </Attachment>
    </>

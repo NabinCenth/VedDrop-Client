@@ -1,0 +1,134 @@
+.pin-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--popover);
+}
+
+.pin-card__label {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pin-card__digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: all;
+}
+
+.pin-card__digit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2.5rem, 6vw, 3.125rem);
+  height: clamp(3.25rem, 7.5vw, 4rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.pin-card__digit--group-start {
+  margin-left: 0.55rem;
+}
+
+.pin-card__digits:hover .pin-card__digit {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.pin-card[data-copied="true"] .pin-card__digit {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+  color: var(--accent-hover);
+}
+
+.pin-card__actions {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.pin-card__copy-btn {
+  width: 100%;
+  min-height: 2.875rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pin-card__copy-btn[data-copied="true"] {
+  background: var(--success);
+  color: var(--primary-foreground);
+}
+
+.pin-card__copy-btn[data-copied="true"]:hover {
+  background: var(--success);
+}
+
+.pin-card__reset-btn {
+  width: 100%;
+  min-height: 2.75rem;
+  border-color: var(--border);
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.pin-card__reset-btn:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+@media (max-width: 480px) {
+  .pin-card {
+    gap: 1rem;
+    padding: 1.25rem 0.875rem;
+  }
+
+  .pin-card__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-card__digits {
+    gap: 0.3rem;
+  }
+
+  .pin-card__digit {
+    width: 2.35rem;
+    height: 3.1rem;
+    border-radius: 0.625rem;
+    font-size: 1.4rem;
+  }
+
+  .pin-card__digit--group-start {
+    margin-left: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-card__digit {
+    transition: none;
+  }
+}

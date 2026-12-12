@@ -114,7 +114,7 @@
   font-size: 0.8rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .hero {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -145,6 +145,16 @@
     min-height: 15rem;
     padding: 1.5rem 1rem;
   }
+}
+
+.hero__upload-card--success {
+  width: 100%;
+  max-width: 34rem;
+  justify-self: center;
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

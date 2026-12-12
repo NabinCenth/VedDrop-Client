@@ -6,11 +6,15 @@ import { heroContent } from './Slogan';
 import{ArrowUpFromLine} from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import SelectedFile from './SelectedFile/SelectedFile';
+import PinCard from './PinCard/PinCard';
 
 export function Hero() {
   const [selectedFile, setSelectedFile]=useState<File | null>(null);
   const Uploadcontext=useContext(UploadContext);
 const handleCancel=()=>{
+  if (fileInputRef.current) {
+    fileInputRef.current.value = "";
+  }
   setSelectedFile(null);
   Uploadcontext?.setUploadState("idle");
 }
@@ -21,6 +25,7 @@ const handleCancel=()=>{
    function handleFile(file: File) {
     console.log("From the function",file);
     setSelectedFile(file);
+    //testing the upload state change
     Uploadcontext?.setUploadState("selected");
 
   }
@@ -66,9 +71,14 @@ function handleUpload() {
           <p className="hero__slogan">{slogan}</p>
         </div>
 
-        <div className="hero__upload-card" >
+        <div className={`hero__upload-card${Uploadcontext?.uploadState === "success" ? " hero__upload-card--success" : ""}`} >
           <input type="file" ref={fileInputRef} onChange={handleSelectFile}hidden></input>
-        {selectedFile?<> 
+        { Uploadcontext?.uploadState === "success" && selectedFile ? (
+  <PinCard onSendAnother={handleCancel} />
+) :selectedFile &&
+  (Uploadcontext?.uploadState === "selected" ||
+    Uploadcontext?.uploadState === "uploading") ? 
+ <> 
      <div className="mt-4">
   <SelectedFile
     handleSelectedFile={selectedFile}
@@ -76,7 +86,8 @@ function handleUpload() {
   />
 </div>
         <div className="mt-5 flex justify-center">
-          <Button className="upload-submit-button h-11 w-fit rounded-xl px-6" onClick={handleUpload}>
+          <Button className="upload-submit-button h-11 w-fit rounded-xl px-6" onClick={handleUpload}  disabled={Uploadcontext?.uploadState === "uploading"}
+      >
            { Uploadcontext?.uploadState === "uploading" ? <><Spinner className="size-4 animate-spin" /> Uploading... </> : <> <ArrowUpFromLine className="size-4" /> Upload file </> }
             
           </Button>
