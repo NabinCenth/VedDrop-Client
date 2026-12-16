@@ -7,6 +7,7 @@ import{ArrowUpFromLine} from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import SelectedFile from './SelectedFile/SelectedFile';
 import PinCard from './PinCard/PinCard';
+import {UploadFile} from '@/Hooks/Upload.hook'
 
 export function Hero() {
   const [selectedFile, setSelectedFile]=useState<File | null>(null);
@@ -54,6 +55,7 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
   }
 }
 function handleUpload() {
+UploadFile(selectedFile as File);
   Uploadcontext?.setUploadState("uploading");
 }
   return (
