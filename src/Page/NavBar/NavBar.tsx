@@ -4,9 +4,11 @@ import { ArrowDownToLine, ArrowUpFromLine } from "lucide-react"
 import { Button } from "@/components/ui/button"
 type Action = "send" | "receive"
 
-function NavBar() {
+function NavBar({ onNav }: { onNav: (active: "send" | "receive") => void }) {
   const [isActive, setIsActive] = useState<Action>("send")
-
+function handleNav(isActive: Action) {
+  onNav(isActive);
+}
   return (
     <header className="navbar">
       <div className="container-NavBar">
@@ -16,7 +18,7 @@ function NavBar() {
             aria-label="Send files"
             aria-pressed={isActive === "send"}
             className="nav-action"
-            onClick={() => setIsActive("send")}
+            onClick={() => {setIsActive("send");handleNav("send")}}
             size="lg"
           >
             <ArrowUpFromLine aria-hidden="true" />
@@ -27,7 +29,7 @@ function NavBar() {
             aria-label="Receive files"
             aria-pressed={isActive === "receive"}
             className="nav-action"
-            onClick={() => setIsActive("receive")}
+            onClick={() => {setIsActive("receive");handleNav("receive")}}
             variant="outline"
             size="lg"
           >

@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { heroContent } from './Slogan';
 import{ArrowUpFromLine} from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
-import SelectedFile from './SelectedFile/SelectedFile';
-import PinCard from './PinCard/PinCard';
+import SelectedFile from '../Component/SelectedFile/SelectedFile';
+import PinCard from '../Component/PinCard/PinCard';
 import {UploadFile} from '@/Hooks/Upload.hook'
 
 export function Hero() {
