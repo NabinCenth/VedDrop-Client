@@ -54,9 +54,13 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
     handleFile(files[0]);
   }
 }
-function handleUpload() {
-UploadFile(selectedFile as File);
-  Uploadcontext?.setUploadState("uploading");
+  async function handleUpload() { 
+    Uploadcontext?.setUploadState("uploading");
+const pincode=await UploadFile(selectedFile as File);
+if(pincode){
+  Uploadcontext?.setUploadState("success");
+}
+ 
 }
   return (
     <main>

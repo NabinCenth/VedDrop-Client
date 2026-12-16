@@ -6,6 +6,7 @@ const Data={
     "fileType": file.type,
     "fileSize": file.size,
 }
+let completeResponse: Response
 try{
     const initResponse: Response = await fetch(`${Url}/init`, {
         method: 'POST',
@@ -16,6 +17,7 @@ try{
     });
     if(initResponse.status == 200){
         const initData = await initResponse.json();
+        const pincode=initData['pin'];
         console.log('Upload initialized successfully:', initData['upload-url']);
         try{
             const uploadResponse: Response= await fetch(initData['upload-url'], {
@@ -27,7 +29,7 @@ try{
                 body: file,
             });
             try{
-                const completeResponse: Response= await fetch(`${Url}/complete`, {
+              completeResponse= await fetch(`${Url}/complete`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -36,7 +38,9 @@ try{
                         uploadId:initData['uploadId'],
                         fileSize:file.size
                     })
-                }); }
+                }); 
+            
+                return pincode;}
 
                  catch(error){
                     console.error('Error occurred while completing upload:', error);
@@ -47,10 +51,12 @@ try{
         catch(error){
             console.error('Error occurred while uploading file:', error);
         }
+
 }
 }
 catch(error){
     console.error('Error occurred while uploading file:', error);
 }
+
 
 }
