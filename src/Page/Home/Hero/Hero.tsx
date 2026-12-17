@@ -89,6 +89,7 @@ if(pincode){
   <SelectedFile
     handleSelectedFile={selectedFile}
     handleCancel={handleCancel}
+    uploadstate={Uploadcontext?.uploadState || "idle"}
   />
 </div>
         <div className="mt-5 flex justify-center">

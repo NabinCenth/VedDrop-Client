@@ -1,42 +1,40 @@
-import {useState} from "react"
 import "./NavBar.css"
+import {Link, useLocation} from "react-router"
 import { ArrowDownToLine, ArrowUpFromLine } from "lucide-react"
 import { Button } from "@/components/ui/button"
-type Action = "send" | "receive"
 
-function NavBar({ onNav }: { onNav: (active: "send" | "receive") => void }) {
-  const [isActive, setIsActive] = useState<Action>("send")
-function handleNav(isActive: Action) {
-  onNav(isActive);
-}
+
+function NavBar() {
+  const { pathname } = useLocation()
+
   return (
     <header className="navbar">
       <div className="container-NavBar">
         <h1>VedDrop</h1>
         <div className="action-btn" role="group" aria-label="File transfer actions">
-          <Button
+          <Link to="/">
+            <Button
             aria-label="Send files"
-            aria-pressed={isActive === "send"}
+            aria-pressed={pathname === "/"}
             className="nav-action"
-            onClick={() => {setIsActive("send");handleNav("send")}}
             size="lg"
           >
             <ArrowUpFromLine aria-hidden="true" />
             <span className="nav-action-label-full">Send files</span>
             <span className="nav-action-label-compact">Send</span>
           </Button>
-          <Button
+          </Link>
+         <Link to="/receive"><Button
             aria-label="Receive files"
-            aria-pressed={isActive === "receive"}
+            aria-pressed={pathname === "/receive"}
             className="nav-action"
-            onClick={() => {setIsActive("receive");handleNav("receive")}}
             variant="outline"
             size="lg"
           >
             <ArrowDownToLine aria-hidden="true" />
             <span className="nav-action-label-full">Receive files</span>
             <span className="nav-action-label-compact">Receive</span>
-          </Button>
+          </Button></Link>
         </div>
       </div>
     </header>
