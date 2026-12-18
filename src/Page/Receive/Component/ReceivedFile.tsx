@@ -1,4 +1,4 @@
-import { FileTextIcon, XIcon } from "lucide-react"
+import { CircleCheck, FileTextIcon } from "lucide-react"
 import {
   Attachment,
   AttachmentAction,
@@ -12,17 +12,21 @@ import {
 function ReceivedFile() {
   return (
     <>
- <Attachment state="processing" className="w-full">
+      <Attachment state="done" className="w-full text-left">
         <AttachmentMedia>
           <FileTextIcon />
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>market-research.pdf</AttachmentTitle>
-          <AttachmentDescription>Processing document</AttachmentDescription>
+          <AttachmentDescription >
+             <span className="text-[#777970]">13 KB</span>
+               <span className="mx-1 text-[#777970]">·</span>
+  <span className="text-[#9EAF94]">PDF document</span>
+          </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>
-          <AttachmentAction aria-label="Remove market-research.pdf">
-            <XIcon />
+          <AttachmentAction aria-label="File ready">
+            <CircleCheck className="size-4 text-green-300" aria-hidden="true" />
           </AttachmentAction>
         </AttachmentActions>
       </Attachment>

@@ -1,13 +1,14 @@
+import DownloadPage from "../Component/DownloadPage"
 import InputPin from "../Component/InputPin"
-import ReceivedFile from "../Component/ReceivedFile"
-
+import  {useState} from "react"
 import "./ReceiveHero.css"
 function ReceiveHero() {
+  const [sucessPin, setSucessPin] = useState<"idle" | "success" | "error">("idle")
   return (
     <main className="receive-page">
       <section className="receive-card" aria-labelledby="receive-title">
-{/* <InputPin /> */}
-      <ReceivedFile />
+        {sucessPin === "idle" && <InputPin/>}
+        {sucessPin === "success" && <DownloadPage />}
       </section>
     </main>
   )
