@@ -4,42 +4,58 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp"
 import { Button } from "@/components/ui/button"
-
+import { useState } from "react"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 function InputPin() {
-  return (
-   <>
-    <h1 id="receive-title">Enter your PIN</h1>
-        <p className="receive-card__description">
-          Enter the PIN shared with you to access and download your file.
-        </p>
 
-        <div className="receive-card__form">
-          <InputOTP
-            aria-label="Six-digit PIN"
-            autoComplete="one-time-code"
-            inputMode="numeric"
-            maxLength={6}
-            pattern={REGEXP_ONLY_DIGITS}
-            containerClassName="receive-card__otp"
-          >
-            <InputOTPGroup className="receive-card__otp-group">
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-              <InputOTPSlot index={4} />
-              <InputOTPSlot index={5} />
-            </InputOTPGroup>
-          </InputOTP>
-          <p className="receive-card__hint">
-            Get your PIN from the sender.
-          </p>
-          <Button type="button" className="receive-card__continue">
-            Continue
-          </Button>
-        </div>
-   </>
+  const [buzzKey, setBuzzKey] = useState<number>(0);
+const [hasError, setHasError] = useState<Boolean>(false);
+const [pin, setPin] = useState<string>("");
+function handleWrongPin() {
+  setHasError(true);
+  setBuzzKey((key) => key + 1);
+}
+function handleChangePin(value: string) {
+  setHasError(false);
+  setPin(value);
+}
+  return (
+    <>
+      <h1 id="receive-title">Enter your PIN</h1>
+      <p className="receive-card__description">
+        Enter the PIN shared with you to access and download your file.
+      </p>
+
+      <div className="receive-card__form">
+        <InputOTP
+          aria-label="Six-digit PIN"
+          autoComplete="one-time-code"
+          value={pin}
+          onChange={handleChangePin}
+          inputMode="numeric"
+          maxLength={6}
+          pattern={REGEXP_ONLY_DIGITS}
+          containerClassName="receive-card__otp"
+        >
+          <InputOTPGroup className={`receive-card__otp-group
+             ${hasError ? 'receive-card__otp-group--error receive-card__otp-group--buzz' : ''}
+             `} key={buzzKey}>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>
+        <p className="receive-card__hint">
+          Get your PIN from the sender.
+        </p>
+        <Button type="button" className="receive-card__continue" onClick={handleWrongPin}>
+          Continue
+        </Button>
+      </div>
+    </>
   )
 }
 
