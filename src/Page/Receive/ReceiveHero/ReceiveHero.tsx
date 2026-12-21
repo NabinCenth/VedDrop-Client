@@ -1,13 +1,15 @@
 import DownloadPage from "../Component/DownloadPage"
 import InputPin from "../Component/InputPin"
-import { useState } from "react"
+import { useContext } from "react"
 import "./ReceiveHero.css"
+import { DownloadContext } from "@/context/DownloadContext";
 function ReceiveHero() {
-  const [sucessPin, setSucessPin] = useState<"idle" | "success" | "error">("idle")
+  const sucessPin=useContext(DownloadContext)?.sucessPin;
+ 
   return (
     <main className="receive-page">
       <section className="receive-card" aria-labelledby="receive-title">
-        {sucessPin === "idle" && <InputPin />}
+        {(sucessPin === "idle"||sucessPin === "error") && <InputPin />}
         {sucessPin === "success" && <DownloadPage />}
       </section>
     </main>

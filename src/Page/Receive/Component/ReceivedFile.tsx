@@ -1,4 +1,6 @@
 import { CircleCheck, FileTextIcon } from "lucide-react"
+import {DownloadContext} from "@/context/DownloadContext"
+import { useContext } from "react"
 import {
   Attachment,
   AttachmentAction,
@@ -8,8 +10,10 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment"
-
+import {calculateSize} from "@/utils/SizeCal"
 function ReceivedFile() {
+  const FileMeta = useContext(DownloadContext)?.meta;
+  const size=calculateSize(Number(FileMeta?.fileSize ?? 0));
   return (
     <>
       <Attachment state="done" className="w-full text-left">
@@ -17,9 +21,9 @@ function ReceivedFile() {
           <FileTextIcon />
         </AttachmentMedia>
         <AttachmentContent>
-          <AttachmentTitle>market-research.pdf</AttachmentTitle>
+          <AttachmentTitle>{FileMeta?.fileName|| "unknown0"}</AttachmentTitle>
           <AttachmentDescription >
-             <span className="text-[#777970]">13 KB</span>
+             <span className="text-[#777970]">{size}</span>
                <span className="mx-1 text-[#777970]">·</span>
   <span className="text-[#9EAF94]">PDF document</span>
           </AttachmentDescription>

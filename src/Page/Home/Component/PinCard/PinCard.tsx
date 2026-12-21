@@ -5,11 +5,11 @@ import { UploadContext } from "@/context/UploadContext"
 import "./PinCard.css"
 
 interface PinCardProps {
-  pin?: string
+  pin: string
   onSendAnother?: () => void
 }
 
-function PinCard({ pin = "482910", onSendAnother }: PinCardProps) {
+function PinCard({pin, onSendAnother }: PinCardProps) {
   const [copied, setCopied] = useState(false)
   const resetTimerRef = useRef<number | null>(null)
   const uploadContext = useContext(UploadContext)

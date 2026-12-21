@@ -11,6 +11,7 @@ import {UploadFile} from '@/Hooks/Upload.hook'
 
 export function Hero() {
   const [selectedFile, setSelectedFile]=useState<File | null>(null);
+  const [pin,setPin]=useState<string>("");
   const Uploadcontext=useContext(UploadContext);
 const handleCancel=()=>{
   if (fileInputRef.current) {
@@ -59,6 +60,7 @@ function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
 const pincode=await UploadFile(selectedFile as File);
 if(pincode){
   Uploadcontext?.setUploadState("success");
+  setPin(pincode);
 }
  
 }
@@ -80,7 +82,7 @@ if(pincode){
         <div className={`hero__upload-card${Uploadcontext?.uploadState === "success" ? " hero__upload-card--success" : ""}`} >
           <input type="file" ref={fileInputRef} onChange={handleSelectFile}hidden></input>
         { Uploadcontext?.uploadState === "success" && selectedFile ? (
-  <PinCard onSendAnother={handleCancel} />
+  <PinCard onSendAnother={handleCancel} pin={pin} />
 ) :selectedFile &&
   (Uploadcontext?.uploadState === "selected" ||
     Uploadcontext?.uploadState === "uploading") ? 

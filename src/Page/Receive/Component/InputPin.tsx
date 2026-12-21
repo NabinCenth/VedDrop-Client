@@ -4,16 +4,32 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { useState,useContext } from "react"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
+import {DownloadHook} from "@/Hooks/Download.hook"
+import {DownloadContext} from "@/context/DownloadContext"
 function InputPin() {
-
+const setSucessPin=useContext(DownloadContext)?.setSucessPin;
+const setFileBlob=useContext(DownloadContext)?.setFileBlob;
   const [buzzKey, setBuzzKey] = useState<number>(0);
 const [hasError, setHasError] = useState<Boolean>(false);
 const [pin, setPin] = useState<string>("");
 function handleWrongPin() {
   setHasError(true);
   setBuzzKey((key) => key + 1);
+}
+async function handleClick(){
+  if(pin.length !== 6){
+    handleWrongPin();
+  }
+  const File=await DownloadHook(pin);
+
+  if(File){
+    setSucessPin?.("success");
+    setFileBlob?.(File);
+  }else{
+    setSucessPin?.("error");
+  }
 }
 function handleChangePin(value: string) {
   setHasError(false);
@@ -51,7 +67,7 @@ function handleChangePin(value: string) {
         <p className="receive-card__hint">
           Get your PIN from the sender.
         </p>
-        <Button type="button" className="receive-card__continue" onClick={handleWrongPin}>
+        <Button type="button" className="receive-card__continue" onClick={handleClick}>
           Continue
         </Button>
       </div>

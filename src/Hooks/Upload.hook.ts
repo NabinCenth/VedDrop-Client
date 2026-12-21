@@ -17,7 +17,7 @@ try{
     });
     if(initResponse.status == 200){
         const initData = await initResponse.json();
-        const pincode=initData['pin'];
+        const pincode=String (initData['pin']);
         console.log('Upload initialized successfully:', initData['upload-url']);
         try{
             const uploadResponse: Response= await fetch(initData['upload-url'], {

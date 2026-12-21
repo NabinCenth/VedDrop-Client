@@ -4,13 +4,15 @@ import './index.css'
 import App from './App.tsx'
 import { UploadProvider } from './context/UploadContext.tsx'
 import{BrowserRouter} from "react-router"
-
+import { DownloadContextProvider } from './context/DownloadContext'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <UploadProvider>
-        <App />
-      </UploadProvider>
+      <DownloadContextProvider>
+        <UploadProvider>
+          <App />
+        </UploadProvider>
+      </DownloadContextProvider>
     </BrowserRouter>
   </StrictMode>,
 )

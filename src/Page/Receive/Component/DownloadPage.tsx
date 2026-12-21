@@ -1,8 +1,23 @@
 import ReceivedFile from "./ReceivedFile"
 import {Button} from "@/components/ui/button"
 import { Download} from "lucide-react"
-
+import {useContext} from "react"
+import { DownloadContext } from "@/context/DownloadContext"
 function DownloadPage() {
+ const FileBlob=useContext(DownloadContext)?.FileBlob;
+ const meta=useContext(DownloadContext)?.meta;
+     const handleDownload=(File:Blob)=>{
+        const url= window.URL.createObjectURL(File);
+        const a=document.createElement("a");
+        a.href=url;
+        a.download=meta?.fileName || "downloaded_file";
+        a.click();
+        a.remove();
+         setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
+    }
   return (
     <div className="download-page">
       <header className="download-page__header">
@@ -16,13 +31,9 @@ function DownloadPage() {
         <ReceivedFile />
       </div>
 
-      {/* <div className="download-page__expiry" role="status">
-        <Clock3 aria-hidden="true" />
-        <span>Expires in</span>
-        <strong>12h 35m</strong>
-      </div> */}
+     
 
-      <Button type="button" className="download-page__button">
+      <Button type="button" className="download-page__button" onClick={()=>{handleDownload(FileBlob as Blob)}}>
         <Download aria-hidden="true" />
         Download
       </Button>
