@@ -11,6 +11,7 @@ import {DownloadContext} from "@/context/DownloadContext"
 function InputPin() {
 const setSucessPin=useContext(DownloadContext)?.setSucessPin;
 const setFileBlob=useContext(DownloadContext)?.setFileBlob;
+const setMeta=useContext(DownloadContext)?.setMeta;
   const [buzzKey, setBuzzKey] = useState<number>(0);
 const [hasError, setHasError] = useState<Boolean>(false);
 const [pin, setPin] = useState<string>("");
@@ -22,8 +23,19 @@ async function handleClick(){
   if(pin.length !== 6){
     handleWrongPin();
   }
-  const File=await DownloadHook(pin);
-
+  const result =await DownloadHook(pin);
+ console.log("The Download Result",result);
+  if (!result) {
+  setSucessPin?.("error");
+  return;
+}
+const{blob,data}=result;
+setMeta?.({
+  fileName:data.fileName || "DownloadedFile",
+  fileType:data.fileType || "application/octet-stream",
+  fileSize:data.fileSize || "0"
+});
+const File=blob;
   if(File){
     setSucessPin?.("success");
     setFileBlob?.(File);

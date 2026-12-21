@@ -7,6 +7,7 @@ function DownloadPage() {
  const FileBlob=useContext(DownloadContext)?.FileBlob;
  const meta=useContext(DownloadContext)?.meta;
      const handleDownload=(File:Blob)=>{
+      console.log('The meta',meta);
         const url= window.URL.createObjectURL(File);
         const a=document.createElement("a");
         a.href=url;
