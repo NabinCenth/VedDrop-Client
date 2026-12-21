@@ -8,6 +8,7 @@ import { useState,useContext } from "react"
 import { REGEXP_ONLY_DIGITS } from "input-otp"
 import {DownloadHook} from "@/Hooks/Download.hook"
 import {DownloadContext} from "@/context/DownloadContext"
+import { Spinner } from "@/components/ui/spinner"
 function InputPin() {
 const setSucessPin=useContext(DownloadContext)?.setSucessPin;
 const setFileBlob=useContext(DownloadContext)?.setFileBlob;
@@ -15,16 +16,24 @@ const setMeta=useContext(DownloadContext)?.setMeta;
   const [buzzKey, setBuzzKey] = useState<number>(0);
 const [hasError, setHasError] = useState<Boolean>(false);
 const [pin, setPin] = useState<string>("");
+const[pinState,setPinState]=useState<"idle"|"loading">("idle");
 function handleWrongPin() {
+  setPinState("idle");
   setHasError(true);
   setBuzzKey((key) => key + 1);
 }
 async function handleClick(){
   if(pin.length !== 6){
     handleWrongPin();
+    return;
   }
+  setPinState("loading");
   const result =await DownloadHook(pin);
  console.log("The Download Result",result);
+ if (result=="Invalid Pin"){
+  handleWrongPin();
+  return;
+ }
   if (!result) {
   setSucessPin?.("error");
   return;
@@ -79,8 +88,8 @@ function handleChangePin(value: string) {
         <p className="receive-card__hint">
           Get your PIN from the sender.
         </p>
-        <Button type="button" className="receive-card__continue" onClick={handleClick}>
-          Continue
+        <Button type="button" className="receive-card__continue" onClick={handleClick} disabled={pinState==="loading"}>
+          {pinState==="loading" ? <> <Spinner /> Verifying...</> : "Continue"}
         </Button>
       </div>
     </>
