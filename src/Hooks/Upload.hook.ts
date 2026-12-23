@@ -6,7 +6,6 @@ const Data={
     "fileType": file.type,
     "fileSize": file.size,
 }
-let completeResponse: Response
 try{
     const initResponse: Response = await fetch(`${Url}/init`, {
         method: 'POST',
@@ -20,7 +19,7 @@ try{
         const pincode=String (initData['pin']);
         console.log('Upload initialized successfully:', initData['upload-url']);
         try{
-            const uploadResponse: Response= await fetch(initData['upload-url'], {
+            await fetch(initData['upload-url'], {
                 method: 'PUT',
                 headers:{
                      "Content-Type": file.type,
@@ -29,7 +28,7 @@ try{
                 body: file,
             });
             try{
-              completeResponse= await fetch(`${Url}/complete`, {
+              await fetch(`${Url}/complete`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
