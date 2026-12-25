@@ -20,11 +20,10 @@
   color: var(--foreground);
 }
 
-.container-NavBar h1 {
-  margin: 0;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  letter-spacing: -0.05em;
-  line-height: 1;
+.navbar-logo {
+  display: block;
+  height: clamp(2.19rem, 5vw, 3.125rem);
+  width: auto;
 }
 
 .action-btn {

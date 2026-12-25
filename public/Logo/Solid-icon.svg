@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">VedDrop Concept B ivory and sage on warm graphite</title>
+  <rect width="256" height="256" rx="48" fill="#171817"/>
+  <g transform="translate(38,38) scale(0.703)">
+  <path fill="#B5B9A7" d="M 123.1 35.9 Q 128 31 132.9 35.9 L 180.1 83.1 Q 185 88 180.1 92.9 L 132.9 140.1 Q 128 145 123.1 140.1 L 75.9 92.9 Q 71 88 75.9 83.1 Z"/>
+  <path fill="#E8E6DF" d="M 35 111 H 56.6 Q 64.6 111 71 117.4 L 121.6 168 Q 128 174.4 134.4 168 L 185 117.4 Q 191.4 111 199.4 111 H 221 Q 229 111 229 119 V 207 Q 229 225 211 225 H 45 Q 27 225 27 207 V 119 Q 27 111 35 111 Z"/>
+  </g>
+</svg>

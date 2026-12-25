@@ -3,14 +3,18 @@ import {Link, useLocation} from "react-router"
 import { ArrowDownToLine, ArrowUpFromLine } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-
 function NavBar() {
   const { pathname } = useLocation()
 
   return (
     <header className="navbar">
       <div className="container-NavBar">
-        <h1>VedDrop</h1>
+        <img
+          src="/Logo/Word-Logo.svg"
+          alt="VedDrop"
+          className="navbar-logo"
+        />
+  
         <div className="action-btn" role="group" aria-label="File transfer actions">
           <Link to="/">
             <Button
