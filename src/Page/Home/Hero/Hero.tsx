@@ -33,20 +33,30 @@ const handleCancel=()=>{
   }
   //event listners
 function handleDragOver(e: React.DragEvent){
-  e.preventDefault();
-  e.currentTarget.classList.add('drag-over');
+    if (!e.dataTransfer.types.includes('Files')) {
+      return;
+    }
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
   
-}
-function handleDrop(e: React.DragEvent) {
-  e.preventDefault();
-  const files = e.dataTransfer.files;
+  }
+  function handleDrop(e: React.DragEvent) {
+    e.currentTarget.classList.remove('drag-over');
+    if (!e.dataTransfer.types.includes('Files')) {
+    return;
+    }
+    e.preventDefault();
+    const files = e.dataTransfer.files;
+
+    if(files.length<=0){
+      return;
+  }
   handleFile(files[0]);
   console.log(files);
-  e.currentTarget.classList.remove('drag-over');
+
   
 }
 function handleDragLeave(e: React.DragEvent) {
-  e.preventDefault();
   e.currentTarget.classList.remove('drag-over');
 }
 function handleSelectFile(e: React.ChangeEvent<HTMLInputElement>) {
