@@ -9,9 +9,9 @@ type DownloadResponse={
     
 }
 export async function DownloadHook(pin: string):Promise<DownloadResponse | "Invalid Pin" | undefined> {
-    let Response: Response;
+    let res: Response;
 try{
-    Response= await fetch(`${import.meta.env.VITE_SERVER_URL}/download`,{
+    res= await fetch(`${import.meta.env.VITE_SERVER_URL}/download`,{
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -20,17 +20,17 @@ try{
             pin:pin
         })
     })
-    if(Response.status==200){ 
-        const blob= await Response?.blob();
+    if(res.status==200){ 
+        const blob= await res?.blob();
         const data={
-            fileType:Response.headers.get('Content-Type'),
-            fileName:GetFileName(Response.headers.get('Content-Disposition'))||"DownloadedFile",
-            fileSize:Response.headers.get('Content-Length')
+            fileType:res.headers.get('Content-Type'),
+            fileName:GetFileName(res.headers.get('Content-Disposition'))||"DownloadedFile",
+            fileSize:res.headers.get('Content-Length')
         }
-     console.log('the  content Disposition header',Response.headers.get('Content-Disposition'));
+     console.log('the  content Disposition header',res.headers.get('Content-Disposition'));
        return {blob, data};
     }
-    if (Response.status==404){
+    if (res.status==404){
         console.error('Invalid Pin');
         return "Invalid Pin";
     }
