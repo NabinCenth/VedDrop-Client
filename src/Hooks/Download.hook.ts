@@ -8,7 +8,12 @@ type DownloadResponse={
     },
     
 }
-export async function DownloadHook(pin: string):Promise<DownloadResponse | "Invalid Pin" | undefined> {
+type DownloadError={
+    status?: string;
+    message?: string|"Invalid Pin";
+    code?: string;
+}
+export async function DownloadHook(pin: string):Promise<DownloadResponse | DownloadError | undefined> {
     let res: Response;
 try{
     res= await fetch(`${import.meta.env.VITE_SERVER_URL}/download`,{
@@ -20,7 +25,8 @@ try{
             pin:pin
         })
     })
-    if(res.status==200){ 
+    console.log('The response from server',res);
+    if(res.ok){ 
         const blob= await res?.blob();
         const data={
             fileType:res.headers.get('Content-Type'),
@@ -30,13 +36,18 @@ try{
      console.log('the  content Disposition header',res.headers.get('Content-Disposition'));
        return {blob, data};
     }
-    if (res.status==404){
-        console.error('Invalid Pin');
-        return "Invalid Pin";
+    if (!res.ok) {
+        const errorData: { status?: string; message?: string; code?: string } = await res.json();
+        
+        console.error("Download request failed:", errorData.message ?? res.statusText);
+        if (errorData.code === "INVALID_PIN") {
+            return errorData;
+        }
+        return undefined;
     }
 }catch(error){
-   
-    console.error('Error occurred while downloading file:', error);
+   console.log("error from the catch block")
+    console.error('Error occurred while downloading file from server:', error);
     
 }
 }

@@ -9,6 +9,7 @@ import { REGEXP_ONLY_DIGITS } from "input-otp"
 import {DownloadHook} from "@/Hooks/Download.hook"
 import {DownloadContext} from "@/context/DownloadContext"
 import { Spinner } from "@/components/ui/spinner"
+import {toast} from "sonner"
 function InputPin() {
 const setSucessPin=useContext(DownloadContext)?.setSucessPin;
 const setFileBlob=useContext(DownloadContext)?.setFileBlob;
@@ -17,6 +18,7 @@ const setMeta=useContext(DownloadContext)?.setMeta;
 const [hasError, setHasError] = useState<Boolean>(false);
 const [pin, setPin] = useState<string>("");
 const[pinState,setPinState]=useState<"idle"|"loading">("idle");
+
 function handleWrongPin() {
   setPinState("idle");
   setHasError(true);
@@ -30,14 +32,18 @@ async function handleClick(){
   setPinState("loading");
   const result =await DownloadHook(pin);
  console.log("The Download Result",result);
- if (result=="Invalid Pin"){
+ if (result &&"status" in result && result?.status=="error"){
+  toast(result?.message || "Invalid Pin");
   handleWrongPin();
   return;
  }
   if (!result) {
-  setSucessPin?.("error");
-  return;
+   setPinState("idle");
+   toast("Error occurred while downloading the file.");
+   setSucessPin?.("error");
+   return;
 }
+if (result && "blob" in result && "data" in result) {
 const{blob,data}=result;
 setMeta?.({
   fileName:data.fileName || "DownloadedFile",
@@ -52,12 +58,14 @@ const File=blob;
     setSucessPin?.("error");
   }
 }
+}
 function handleChangePin(value: string) {
   setHasError(false);
   setPin(value);
 }
   return (
     <>
+    
       <h1 id="receive-title">Enter your PIN</h1>
       <p className="receive-card__description">
         Enter the PIN shared with you to access and download your file.
