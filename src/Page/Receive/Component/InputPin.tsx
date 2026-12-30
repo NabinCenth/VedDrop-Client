@@ -26,6 +26,7 @@ function handleWrongPin() {
 }
 async function handleClick(){
   if(pin.length !== 6){
+    toast.error("Please enter a valid 6-digit PIN.");
     handleWrongPin();
     return;
   }
@@ -33,13 +34,14 @@ async function handleClick(){
   const result =await DownloadHook(pin);
  console.log("The Download Result",result);
  if (result &&"status" in result && result?.status=="error"){
-  toast(result?.message || "Invalid Pin");
+  console.log("toast should be called",result?.message);
+  toast.error(result?.message || "Invalid Pin");
   handleWrongPin();
   return;
  }
   if (!result) {
    setPinState("idle");
-   toast("Error occurred while downloading the file.");
+   toast.error("Error occurred while downloading the file.");
    setSucessPin?.("error");
    return;
 }
@@ -54,8 +56,10 @@ const File=blob;
   if(File){
     setSucessPin?.("success");
     setFileBlob?.(File);
+    toast.success("File is ready for download.");
   }else{
     setSucessPin?.("error");
+    toast.error("Error occurred while downloading the file.");
   }
 }
 }
